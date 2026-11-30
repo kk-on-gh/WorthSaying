@@ -257,11 +257,6 @@ local function applyLook()
 	end
 	frame:SetAlpha(settings.alpha)
 	frame:SetMovable(not settings.locked)
-	if settings.locked then
-		frame:RegisterForDrag()
-	else
-		frame:RegisterForDrag("LeftButton")
-	end
 end
 
 function ns.ApplyPresenterLook()

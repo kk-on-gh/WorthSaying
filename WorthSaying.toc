@@ -1,8 +1,8 @@
 ## Interface: 16001, 120105
 ## Title: Worth Saying
 ## Notes: Write speeches, tours and RP scripts, then deliver them to chat line by line, by hand or on a timer.
-## Author: Kyle
-## Version: 0.3
+## Author: Malice
+## Version: 0.3.1
 ## OptionalDeps: EllesmereUI
 ## SavedVariables: WorthSayingDB
 ## IconTexture: Interface\AddOns\WorthSaying\Media\MinimapIcon.png

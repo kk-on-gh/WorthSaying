@@ -3,6 +3,17 @@ local ns = WorthSaying
 -- mirrors CHANGELOG.md, newest first. the game can't read that file
 ns.CHANGELOG = {
 	{
+		version = "0.3.1", date = "2026-11-29", shipped = true,
+		sections = {
+			{ heading = "Changed", items = {
+				"Windows start moving as soon as you drag them, instead of after a short delay.",
+			}},
+			{ heading = "Fixed", items = {
+				"Opening one of Worth Saying's menus could stop the game's own player menus from working in combat (\"tried to call the protected function\" when setting a role). Worth Saying no longer restyles menus, so they keep the game's look; EllesmereUI still skins them.",
+			}},
+		},
+	},
+	{
 		version = "0.3", date = "2026-11-22", shipped = true,
 		sections = {
 			{ heading = "Added", items = {

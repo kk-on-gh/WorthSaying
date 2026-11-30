@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.1] - 2026-11-29
+
+### Changed
+- Windows start moving as soon as you drag them, instead of after a short delay.
+
+### Fixed
+- Opening one of Worth Saying's menus could stop the game's own player menus from working in combat ("tried to call the protected function" when setting a role). Worth Saying no longer restyles menus, so they keep the game's look; EllesmereUI still skins them.
+
 ## [0.3] - 2026-11-22
 
 ### Added

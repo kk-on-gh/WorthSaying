@@ -293,11 +293,7 @@ local function createMainFrame()
 	if mainFrame.SetDontSavePosition then
 		mainFrame:SetDontSavePosition(true)
 	end
-	mainFrame:EnableMouse(true)
-	mainFrame:RegisterForDrag("LeftButton")
-	mainFrame:SetScript("OnDragStart", mainFrame.StartMoving)
-	mainFrame:SetScript("OnDragStop", function()
-		mainFrame:StopMovingOrSizing()
+	ns.MakeMovable(mainFrame, function()
 		savePosition()
 	end)
 	local skinned = Skin.Window(mainFrame)

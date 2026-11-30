@@ -33,7 +33,6 @@ function ns.CreateDropdown(parent, options, isSelected, onChange, width, height,
 			if scrollHeight then
 				rootDescription:SetScrollMode(scrollHeight)
 			end
-			Skin.StyleMenu(rootDescription)
 		end)
 	else
 		dropdown = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
@@ -321,7 +320,6 @@ function ns.CreateMultiSelectDropdown(parent, options, isSelected, toggle, getSu
 					refreshDisplayText()
 				end)
 			end
-			Skin.StyleMenu(rootDescription)
 		end)
 	else
 		dropdown = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
@@ -1159,16 +1157,35 @@ function ns.RestorePopupPosition(frame, key, point, relativePoint, x, y)
 	end
 end
 
+-- moves from the first pixel; OnDragStart waits for the game's drag threshold
+function ns.MakeMovable(frame, onStop)
+	frame:SetMovable(true)
+	frame:EnableMouse(true)
+	local function stop(self)
+		if not self.wsMoving then
+			return
+		end
+		self.wsMoving = nil
+		self:StopMovingOrSizing()
+		if onStop then
+			onStop(self)
+		end
+	end
+	frame:SetScript("OnMouseDown", function(self, button)
+		if button == "LeftButton" and self:IsMovable() then
+			self.wsMoving = true
+			self:StartMoving()
+		end
+	end)
+	frame:SetScript("OnMouseUp", stop)
+	frame:HookScript("OnHide", stop)
+end
+
 function ns.MakePopupDraggable(frame, key)
 	if frame.SetDontSavePosition then
 		frame:SetDontSavePosition(true)
 	end
-	frame:SetMovable(true)
-	frame:EnableMouse(true)
-	frame:RegisterForDrag("LeftButton")
-	frame:SetScript("OnDragStart", frame.StartMoving)
-	frame:SetScript("OnDragStop", function(self)
-		self:StopMovingOrSizing()
+	ns.MakeMovable(frame, function(self)
 		ns.SavePopupPosition(self, key)
 	end)
 end
@@ -1299,11 +1316,7 @@ function ns.CreatePopupFrame(globalName, width, height, title, positionKey)
 		ns.RestorePopupPosition(popup, positionKey)
 	else
 		popup:SetPoint("CENTER")
-		popup:SetMovable(true)
-		popup:EnableMouse(true)
-		popup:RegisterForDrag("LeftButton")
-		popup:SetScript("OnDragStart", popup.StartMoving)
-		popup:SetScript("OnDragStop", popup.StopMovingOrSizing)
+		ns.MakeMovable(popup)
 	end
 
 	if not skinned then
